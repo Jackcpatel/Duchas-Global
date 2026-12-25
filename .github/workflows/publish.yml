@@ -1,0 +1,42 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Collect the website files
+        run: |
+          mkdir _site
+          cp -r *.html *.pdf robots.txt sitemap.xml assets css js guides _site/
+          # GitHub Pages cannot run PHP, so the form offers "send by email" instead.
+          # Only the published copy changes; js/config.js in the repository stays as it is.
+          sed -i 's|formEndpoint: "enquiry.php"|formEndpoint: ""|' _site/js/config.js
+          ! grep -q 'formEndpoint: "enquiry.php"' _site/js/config.js
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
