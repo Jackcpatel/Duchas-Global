@@ -312,6 +312,6 @@ header .btn.small{gap:0}
 .nogl .fall{isolation:isolate;background:var(--tint);transition:background-color .6s}
 .nogl .fall b{top:84px;font-size:min(21vw,29vh);line-height:.86;transition:color .6s}
 .nogl .fall img,.nogl .fall::after{position:absolute;left:32%;bottom:88px;width:48%;aspect-ratio:1700/952}
-.nogl .fall img{filter:brightness(1.55)}
+.nogl .fall img{filter:brightness(1.55);max-width:none}
 .nogl .fall::after{content:"";background:var(--shade);mix-blend-mode:multiply;-webkit-mask:url(../assets/powder-l-s.webp) center/100% 100%;mask:url(../assets/powder-l-s.webp) center/100% 100%;transition:background-color .6s}
 @media(max-width:900px){.nogl .fall b{top:76px;font-size:25vw}.nogl .fall img,.nogl .fall::after{left:-4%;width:108%;bottom:322px}}
