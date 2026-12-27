@@ -308,3 +308,10 @@ header .btn.small{min-height:52px;padding:0 26px;font-size:17px}header{height:72
 @media(max-width:560px){header{gap:9px;height:64px}header .btn.small,.back+.btn.small{display:inline-grid;min-height:46px;padding:0 14px;font-size:15px}header .btn.small span{display:none}header .btn.small{text-transform:capitalize}.src .tell h1{font-size:clamp(34px,10.4vw,60px)}}
 @media(max-height:760px) and (min-width:901px){.pickone a{padding:10px 16px 11px}.pickone b{font-size:22px;margin-bottom:3px}.pickone span{font-size:14px}.lead h1{font-size:28px;margin-bottom:10px}}
 header .btn.small{gap:0}
+/* browsers without WebGL: the same powder, coloured with CSS */
+.nogl .fall{isolation:isolate;background:var(--tint);transition:background-color .6s}
+.nogl .fall b{top:84px;font-size:min(21vw,29vh);line-height:.86;transition:color .6s}
+.nogl .fall img,.nogl .fall::after{position:absolute;left:32%;bottom:88px;width:48%;aspect-ratio:1700/952}
+.nogl .fall img{filter:brightness(1.55)}
+.nogl .fall::after{content:"";background:var(--shade);mix-blend-mode:multiply;-webkit-mask:url(../assets/powder-l-s.webp) center/100% 100%;mask:url(../assets/powder-l-s.webp) center/100% 100%;transition:background-color .6s}
+@media(max-width:900px){.nogl .fall b{top:76px;font-size:25vw}.nogl .fall img,.nogl .fall::after{left:-4%;width:108%;bottom:322px}}
