@@ -15,6 +15,8 @@ const C = {
     ['Machine', 'text', 'Three-phase induction motor'], ['Capacity or output', 'text', '7.5 kW, 1440 rpm'], ['Power supply', 'text', '415 V, 50 Hz, 3 phase'], ['What it will do', 'text', 'Drive a conveyor'], ['Approval your market needs', 'text', 'CE, IE3'], ['Spares and installation', 'text', '2 years of spares']] },
   electronics: { name: 'Electronics', re: /electron|pcb|circuit|chip|cable|harness|led\b|transformer|connector|capacitor|sensor|switch|battery|charger|solar|inverter|relay|wire/i, core: ['Product or part number', 'Rating'], f: [
     ['Product or part number', 'text', 'Control board, rev C'], ['Rating', 'text', '24 V DC, 5 A'], ['Files you can send', 'select', ['Gerber and BOM', 'Drawing', 'Sample', 'None yet']], ['Operating conditions', 'text', '-20 to 70 °C, IP65'], ['Approval your market needs', 'text', 'CE, RoHS'], ['Packing', 'text', 'Anti-static trays']] },
+  chemicals: { name: 'Chemicals', re: /chemical|solvent|\bacid\b|caustic|soda\b|surfactant|adhesive|additive|dye\b|dyes\b|titanium|zinc oxide|polymer|chloride|sulphate|sulfate/i, core: ['Product', 'Grade or purity'], f: [
+    ['Product', 'text', 'Zinc oxide'], ['Grade or purity', 'text', '99.5% min'], ['CAS number', 'text', '1314-13-2'], ['Used for', 'text', 'Rubber compounding'], ['Packing', 'text', '25 kg bags'], ['Documents your market needs', 'text', 'SDS, COA']] },
   other: { name: 'Something else', re: /$^/, core: ['Product', 'Specification'], f: [
     ['Product', 'text', ''], ['Used for', 'text', ''], ['Specification', 'area', 'Grade, size, purity, standard or drawing number'], ['Packing', 'text', ''], ['Certificates your market needs', 'text', '']] }
 };
@@ -37,7 +39,7 @@ function turn(i) {                                        // roll the words to c
   fill(i ? order[i] : wanted() || 'mix'); load(order[i + 1]);
 }
 const name = $('#name'), match = v => v ? keys.find(k => C[k].re.test(v)) || 'other' : '';
-const wanted = () => { const k = match(name.value.trim()); return k === 'other' ? '' : k; };
+const wanted = () => { const k = match(name.value.trim()); return order.includes(k) ? k : ''; };
 name.oninput = () => { const k = match(name.value.trim()); $('#nameHint').textContent = !k ? '' : k === 'other' ? 'Not on our list. Send it anyway.' : C[k].name; if (!at) fill(wanted() || 'mix'); };
 $('#nameForm').onsubmit = e => { e.preventDefault(); const v = name.value.trim(), k = match(v); if (k) { form.setType(k); form.setField(C[k].f[0][0], v); } wear(); toForm(); };
 says.forEach((s, n) => s.classList.toggle('next', n > 0));

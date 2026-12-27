@@ -10,6 +10,10 @@ window.SITE = {
        Buyers then get the "send by email" option with everything filled in. */
   formEndpoint: "enquiry.php",
 
+  /* For GitHub Pages, which has no server. Paste the Web3Forms access key here
+     and the form emails every enquiry. The key is public by design. Leave "" to switch it off. */
+  formKey: "",
+
   email: "jay@duchasglobal.com",
   phone: "+91 7878284545",
 

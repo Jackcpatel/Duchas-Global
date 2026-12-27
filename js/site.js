@@ -74,7 +74,11 @@ $('#form').onsubmit = async e => {
   const subject = (kept[T[type].f[0][0]] || T[type].name) + ' from ' + ($('#f-co').value.trim() || name.value.trim());
   const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending';
   let ok = false;
-  if (S.formEndpoint) try {
+  if (S.formKey) try {                                    // no server needed: a form service emails the enquiry
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: S.formKey, from_name: 'Duchas Global website', subject: ($('#f-trap').value ? '[Possible spam] ' : '') + 'Enquiry: ' + subject, email: mail.value.trim(), ...Object.fromEntries(details.filter(d => d[0] !== 'Email')) }) });
+    const j = await r.json().catch(() => null); ok = r.ok && !!j && j.success === true;
+  } catch { /* shown below */ }
+  if (!ok && S.formEndpoint) try {
     const r = await fetch(S.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: name.value.trim(), email: mail.value.trim(), subject, details, trap: $('#f-trap').value }) });
     const j = await r.json().catch(() => null); ok = r.ok && !!j && j.ok !== false;       // a page that only looks like success does not count
   } catch { /* shown below */ }
