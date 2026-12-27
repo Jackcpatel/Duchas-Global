@@ -315,3 +315,4 @@ header .btn.small{gap:0}
 .nogl .fall img{filter:brightness(1.55);max-width:none}
 .nogl .fall::after{content:"";background:var(--shade);mix-blend-mode:multiply;-webkit-mask:url(../assets/powder-l-s.webp) center/100% 100%;mask:url(../assets/powder-l-s.webp) center/100% 100%;transition:background-color .6s}
 @media(max-width:900px){.nogl .fall b{top:76px;font-size:25vw}.nogl .fall img,.nogl .fall::after{left:-4%;width:108%;bottom:322px}}
+@media(min-width:561px) and (max-width:900px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
