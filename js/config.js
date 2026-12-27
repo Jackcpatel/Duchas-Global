@@ -12,7 +12,7 @@ window.SITE = {
 
   /* For GitHub Pages, which has no server. Paste the Web3Forms access key here
      and the form emails every enquiry. The key is public by design. Leave "" to switch it off. */
-  formKey: "",
+  formKey: "939af3e4-9a4a-4434-a840-d4e7366f4195",
 
   email: "jay@duchasglobal.com",
   phone: "+91 7878284545",
